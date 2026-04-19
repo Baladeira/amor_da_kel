@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>HERBARIO VIRTUAL DO JACOB</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6") no-repeat center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.overlay {
+    background-color: rgba(255,255,255,0.92);
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(90deg, #2e7d32, #66bb6a);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background-color: #1b5e20;
+    text-align: center;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 30px;
+}
+
+h2 {
+    text-align: center;
+}
+
+/* GRID */
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 15px;
+    margin: 15px;
+    border-radius: 15px;
+    width: 250px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* FORM */
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 500px;
+    margin: auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1b5e20;
+}
+
+footer {
+    background: #2e7d32;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<header>
+    <h1>🌿 HERBARIO VIRTUAL DO JACOB</h1>
+</header>
+
+<nav>
+    <a href="#home">Início</a>
+    <a href="#cadastro">Cadastrar</a>
+    <a href="#familias">Famílias</a>
+    <a href="#generos">Gêneros</a>
+    <a href="#especies">Espécies</a>
+</nav>
+
+<!-- SOBRE -->
+<section id="home">
+    <h2>🌱 Sobre o Herbário</h2>
+    <p style="text-align:center; max-width:800px; margin:auto;">
+        Esse site é voltado ao estudo e registro de plantas e suas famílias botânicas, funcionando como uma ferramenta educativa. 
+        Ele é desenvolvido com a orientação da professora Ágda Nara, mestre em biodiversidade vegetal e doutora em recursos naturais, garantindo a qualidade das informações.
+        <br><br>
+        O projeto conta com a participação dos alunos do 2º ano de Informática, unindo conhecimentos de biologia e tecnologia, 
+        além de incentivar a pesquisa e a valorização da biodiversidade.
+    </p>
+</section>
+
+<!-- CADASTRO -->
+<section id="cadastro">
+    <h2>🌿 Cadastrar Planta</h2>
+
+    <form id="formPlanta">
+        <input type="text" id="nome" placeholder="Nome da Planta" required>
+        <input type="text" id="familia" placeholder="Família" required>
+        <input type="text" id="genero" placeholder="Gênero" required>
+        <input type="text" id="especie" placeholder="Espécie" required>
+        <textarea id="descricao" placeholder="Descrição"></textarea>
+        <input type="file" id="imagem" accept="image/*">
+        <button type="submit">Cadastrar</button>
+    </form>
+</section>
+
+<!-- FAMÍLIAS -->
+<section id="familias">
+    <h2>🌿 Famílias Botânicas</h2>
+    <div class="grid" id="listaFamilias"></div>
+</section>
+
+<!-- GENEROS -->
+<section id="generos">
+    <h2>🌱 Gêneros</h2>
+    <div class="grid" id="listaGeneros"></div>
+</section>
+
+<!-- ESPECIES -->
+<section id="especies">
+    <h2>🌼 Espécies</h2>
+    <div class="grid" id="listaEspecies"></div>
+</section>
+
+<footer>
+    <p>🌱 Projeto Escolar | Herbário Virtual do Jacob</p>
+</footer>
+
+</div>
+
+<script>
+document.title = "Herbário Virtual 🌿";
+
+const form = document.getElementById("formPlanta");
+
+const listaFamilias = document.getElementById("listaFamilias");
+const listaGeneros = document.getElementById("listaGeneros");
+const listaEspecies = document.getElementById("listaEspecies");
+
+let plantas = JSON.parse(localStorage.getItem("plantas")) || [];
+
+function salvar() {
+    localStorage.setItem("plantas", JSON.stringify(plantas));
+}
+
+// FAMÍLIAS
+function mostrarFamilias() {
+    listaFamilias.innerHTML = "";
+
+    const unicas = [...new Set(plantas.map(p => p.familia))];
+
+    unicas.forEach(f => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h3>${f}</h3>`;
+        listaFamilias.appendChild(card);
+    });
+}
+
+// GENEROS
+function mostrarGeneros() {
+    listaGeneros.innerHTML = "";
+
+    const unicos = [...new Set(plantas.map(p => p.genero))];
+
+    unicos.forEach(g => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h3>${g}</h3>`;
+        listaGeneros.appendChild(card);
+    });
+}
+
+// REMOVER
+function remover(index) {
+    plantas.splice(index, 1);
+    salvar();
+    mostrarFamilias();
+    mostrarGeneros();
+    mostrarEspecies();
+}
+
+// ESPECIES
+function mostrarEspecies() {
+    listaEspecies.innerHTML = "";
+
+    plantas.forEach((p, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <img src="${p.imagem || 'https://via.placeholder.com/250'}">
+            <h3>${p.nome}</h3>
+            <p><b>Família:</b> ${p.familia}</p>
+            <p><b>Gênero:</b> ${p.genero}</p>
+            <p><b>Espécie:</b> ${p.especie}</p>
+            <p>${p.descricao}</p>
+            <button onclick="remover(${index})">Excluir</button>
+        `;
+
+        listaEspecies.appendChild(card);
+    });
+}
+
+// CADASTRO
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const file = document.getElementById("imagem").files[0];
+
+    if (file) {
+        const reader = new FileReader();
+
+        reader.onload = function() {
+            adicionarPlanta(reader.result);
+        };
+
+        reader.readAsDataURL(file);
+    } else {
+        adicionarPlanta("https://via.placeholder.com/250");
+    }
+});
+
+function adicionarPlanta(imagem) {
+    const nova = {
+        nome: document.getElementById("nome").value,
+        familia: document.getElementById("familia").value,
+        genero: document.getElementById("genero").value,
+        especie: document.getElementById("especie").value,
+        descricao: document.getElementById("descricao").value,
+        imagem: imagem
+    };
+
+    plantas.push(nova);
+    salvar();
+
+    mostrarFamilias();
+    mostrarGeneros();
+    mostrarEspecies();
+
+    form.reset();
+}
+
+// INICIAR
+mostrarFamilias();
+mostrarGeneros();
+mostrarEspecies();
+</script>
+
+</body>
+</html>
